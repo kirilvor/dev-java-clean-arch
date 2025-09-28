@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class DeleteTaskTest {
     @Test
-    void deletesTask() {
+    void deletesValidTask() {
         var repo = new InMemoryTaskRepository();
         var createUsecase = new CreateTask(repo);
         var deleteUsecase = new DeleteTask(repo);

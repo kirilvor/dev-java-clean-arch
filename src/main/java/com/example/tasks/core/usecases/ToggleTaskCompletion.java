@@ -10,13 +10,13 @@ public class ToggleTaskCompletion {
     }
 
     public void execute(String id) {
-        var optional_task = repo.findById(id);
-        if (optional_task.isPresent()) {
-            var task = optional_task.get();
+        var optionalTask = repo.findById(id);
+        if (optionalTask.isPresent()) {
+            var task = optionalTask.get();
             task.toggleCompleted();
             repo.save(task);
         } else {
-            throw new IllegalArgumentException("Task with id " + id + " not found");
+            throw new IllegalArgumentException("Task with id " + id + "is not found");
         }
     }
 }

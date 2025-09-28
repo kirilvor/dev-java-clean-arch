@@ -14,14 +14,14 @@ public class UpdateTaskTitle {
         if (newTitle == null || newTitle.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be empty");
         }
-        var optional_task = repo.findById(id);
-        if (optional_task.isPresent()) {
-            Task task = optional_task.get();
+        var optionalTask = repo.findById(id);
+        if (optionalTask.isPresent()) {
+            Task task = optionalTask.get();
             task.setTitle(newTitle);
             repo.save(task);
         }
         else {
-            throw new IllegalArgumentException("Task with id " + id + " not found");
+            throw new IllegalArgumentException("Task with id " + id + "is not found");
         }
     }
 }
